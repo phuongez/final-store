@@ -4,7 +4,7 @@ const CategoryForm = ({
   value,
   setValue,
   handleSubmit,
-  buttonText = "Submit",
+  buttonText = "Thực hiện",
   handleDelete,
 }) => {
   return (
@@ -13,7 +13,7 @@ const CategoryForm = ({
         <input
           type="text"
           className="py-3 px-4 border rounded-lg w-full"
-          placeholder="Write category name"
+          placeholder="Nhập tên danh mục"
           value={value}
           onChange={(e) => setValue(e.target.value)}
         />

@@ -71,7 +71,7 @@ const ProductList = () => {
       <div className="flex flex-col md:flex-row">
         <AdminMenu />
         <div className="md:w-3/4 p-3">
-          <div className="h-12">Create Product</div>
+          <div className="h-12">Tạo sản phẩm mới</div>
 
           {imageUrl && (
             <div className="text-center">
@@ -100,7 +100,7 @@ const ProductList = () => {
           <div className="">
             <div className="flex flex-wrap">
               <div className="one">
-                <label htmlFor="name">Name</label> <br />
+                <label htmlFor="name">Tên sản phẩm</label> <br />
                 <input
                   type="text"
                   className="p-4 mb-3 w-[20rem] border rounded-lg bg-[#101011] text-white"
@@ -109,7 +109,7 @@ const ProductList = () => {
                 />
               </div>
               <div className="two ml-10 ">
-                <label htmlFor="name block">Price</label> <br />
+                <label htmlFor="name block">Giá bán</label> <br />
                 <input
                   type="number"
                   className="p-4 mb-3 w-[20rem] border rounded-lg bg-[#101011] text-white"
@@ -120,7 +120,7 @@ const ProductList = () => {
             </div>
             <div className="flex flex-wrap">
               <div className="one">
-                <label htmlFor="name block">Quantity</label> <br />
+                <label htmlFor="name block">Số lượng</label> <br />
                 <input
                   type="number"
                   className="p-4 mb-3 w-[20rem] border rounded-lg bg-[#101011] text-white"
@@ -129,7 +129,7 @@ const ProductList = () => {
                 />
               </div>
               <div className="two ml-10 ">
-                <label htmlFor="name block">Brand</label> <br />
+                <label htmlFor="name block">Thương hiệu</label> <br />
                 <input
                   type="text"
                   className="p-4 mb-3 w-[20rem] border rounded-lg bg-[#101011] text-white"
@@ -138,20 +138,21 @@ const ProductList = () => {
                 />
               </div>
             </div>
-
-            <label htmlFor="" className="my-5">
-              Description
-            </label>
-            <textarea
-              type="text"
-              className="p-2 mb-3 bg-[#101011] border rounded-lg w-[95%] text-white"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-            ></textarea>
+            <div className="one">
+              <label htmlFor="" className="my-5">
+                Mô tả
+              </label>
+              <textarea
+                type="text"
+                className="p-2 mb-3 bg-[#101011] border rounded-lg w-[95%] text-white w-full"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+              ></textarea>
+            </div>
 
             <div className="flex justify-between">
               <div>
-                <label htmlFor="name block">Count In Stock</label> <br />
+                <label htmlFor="name block">Tồn kho</label> <br />
                 <input
                   type="text"
                   className="p-4 mb-3 w-[20rem] border rounded-lg bg-[#101011] text-white"
@@ -161,7 +162,7 @@ const ProductList = () => {
               </div>
 
               <div>
-                <label htmlFor="">Category</label> <br />
+                <label htmlFor="">Danh mục</label> <br />
                 <select
                   placeholder="Choose Category"
                   className="p-4 mb-3 w-[20rem] border rounded-lg bg-[#101011] text-white"
@@ -180,7 +181,7 @@ const ProductList = () => {
               onClick={handleSubmit}
               className="py-4 px-10 mt-5 rounded-lg text-lg font-bold bg-pink-600"
             >
-              Submit
+              Thực hiện
             </button>
           </div>
         </div>

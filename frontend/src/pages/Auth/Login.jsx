@@ -43,7 +43,7 @@ const Login = () => {
     <div>
       <section className="pl-[10rem] flex">
         <div className="mr-[4rem] mt-[5rem]">
-          <h1 className="text-2xl font-semibold mb-4">Sign In</h1>
+          <h1 className="text-2xl font-semibold mb-4">Đăng nhập</h1>
 
           <form onSubmit={submitHandler} className="container w-[30rem]">
             <div className="my-[2rem]">
@@ -51,13 +51,13 @@ const Login = () => {
                 htmlFor="email"
                 className="block text-sm font-medium text-white"
               >
-                Email Address
+                Địa chỉ email
               </label>
               <input
                 type="email"
                 id="email"
                 className="mt-1 p-2 border rounded w-full"
-                placeholder="Enter email"
+                placeholder="Nhập email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
@@ -68,13 +68,13 @@ const Login = () => {
                 htmlFor="password"
                 className="block text-sm font-medium text-white"
               >
-                Password
+                Mật khẩu
               </label>
               <input
                 type="password"
                 id="password"
                 className="mt-1 p-2 border rounded w-full"
-                placeholder="Enter password"
+                placeholder="Nhập mật khẩu"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
@@ -85,7 +85,7 @@ const Login = () => {
               type="submit"
               className="bg-pink-500 text-white px-4 py-2 rounded cursor-pointer my-[1rem]"
             >
-              {isLoading ? "Signing In..." : "Sign In"}
+              {isLoading ? "Đang đăng nhập..." : "Đăng nhập"}
             </button>
 
             {isLoading && <Loader />}
@@ -93,12 +93,12 @@ const Login = () => {
 
           <div className="mt-4">
             <p className="text-white">
-              New Customer?{" "}
+              Người dùng mới?{" "}
               <Link
                 to={redirect ? `/register?redirect=${redirect}` : "/register"}
                 className="text-pink-500 hover:underline"
               >
-                Register
+                Đăng ký
               </Link>
             </p>
           </div>

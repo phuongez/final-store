@@ -50,7 +50,7 @@ const Register = () => {
   return (
     <section className="pl-[10rem] flex">
       <div className="mr-[4rem] mt-[5rem]">
-        <h1 className="text-2xl font-semibold mb-4">Register</h1>
+        <h1 className="text-2xl font-semibold mb-4">Đăng ký</h1>
 
         <form onSubmit={submitHandler} className="container w-[30rem]">
           <div className="my-[2rem]">
@@ -58,13 +58,13 @@ const Register = () => {
               htmlFor="name"
               className="block text-sm font-medium text-white"
             >
-              Name
+              Tên của bạn
             </label>
             <input
               type="text"
               id="name"
               className="mt-1 p-2 border rounded w-full"
-              placeholder="Enter name"
+              placeholder="Nhập tên"
               value={username}
               onChange={(e) => setName(e.target.value)}
             />
@@ -75,13 +75,13 @@ const Register = () => {
               htmlFor="email"
               className="block text-sm font-medium text-white"
             >
-              Email Address
+              Địa chỉ email
             </label>
             <input
               type="email"
               id="email"
               className="mt-1 p-2 border rounded w-full"
-              placeholder="Enter email"
+              placeholder="Nhập email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
@@ -92,13 +92,13 @@ const Register = () => {
               htmlFor="password"
               className="block text-sm font-medium text-white"
             >
-              Password
+              Mật khẩu
             </label>
             <input
               type="password"
               id="password"
               className="mt-1 p-2 border rounded w-full"
-              placeholder="Enter password"
+              placeholder="Nhập mật khẩu"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
@@ -109,13 +109,13 @@ const Register = () => {
               htmlFor="confirmPassword"
               className="block text-sm font-medium text-white"
             >
-              Confirm Password
+              Xác nhận mật khẩu
             </label>
             <input
               type="password"
               id="confirmPassword"
               className="mt-1 p-2 border rounded w-full"
-              placeholder="Confirm password"
+              placeholder="Nhập lại mật khẩu"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
             />
@@ -126,7 +126,7 @@ const Register = () => {
             type="submit"
             className="bg-pink-500 text-white px-4 py-2 rounded cursor-pointer my-[1rem]"
           >
-            {isLoading ? "Registering..." : "Register"}
+            {isLoading ? "Đang đăng ký..." : "Đăng ký"}
           </button>
 
           {isLoading && <Loader />}
@@ -134,12 +134,12 @@ const Register = () => {
 
         <div className="mt-4">
           <p className="text-white">
-            Already have an account?{" "}
+            Bạn đã có tài khoản?{" "}
             <Link
               to={redirect ? `/login?redirect=${redirect}` : "/login"}
               className="text-pink-500 hover:underline"
             >
-              Login
+              Đăng nhập
             </Link>
           </p>
         </div>

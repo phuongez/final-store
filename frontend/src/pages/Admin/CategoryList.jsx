@@ -26,7 +26,7 @@ const CategoryList = () => {
     e.preventDefault();
 
     if (!name) {
-      toast.error("Category name is required");
+      toast.error("Cần có tên danh mục");
       return;
     }
 
@@ -36,11 +36,11 @@ const CategoryList = () => {
         toast.error(result.error);
       } else {
         setName("");
-        toast.success(`${result.name} is created.`);
+        toast.success(`${result.name} đã được tạo.`);
       }
     } catch (error) {
       console.error(error);
-      toast.error("Creating category failed, try again.");
+      toast.error("Tạo không thành công, hãy thử lại.");
     }
   };
 
@@ -48,7 +48,7 @@ const CategoryList = () => {
     e.preventDefault();
 
     if (!updatingName) {
-      toast.error("Category name is required");
+      toast.error("Cần có tên danh mục");
       return;
     }
 
@@ -63,7 +63,7 @@ const CategoryList = () => {
       if (result.error) {
         toast.error(result.error);
       } else {
-        toast.success(`${selectedCategory.name} is updated`);
+        toast.success(`${selectedCategory.name} đã được cập nhật`);
         setSelectedCategory(null);
         setUpdatingName("");
         setModalVisible(false);
@@ -80,13 +80,13 @@ const CategoryList = () => {
       if (result.error) {
         toast.error(result.error);
       } else {
-        toast.success(`${selectedCategory.name} is deleted.`);
+        toast.success(`${selectedCategory.name} đã được xoá.`);
         setSelectedCategory(null);
         setModalVisible(false);
       }
     } catch (error) {
       console.error(error);
-      toast.error("Category delection failed. Tray again.");
+      toast.error("Xoá không thành công, xin thử lại.");
     }
   };
 
@@ -94,7 +94,7 @@ const CategoryList = () => {
     <div className="ml-[10rem] flex flex-col md:flex-row">
       <AdminMenu />
       <div className="md:w-3/4 p-3">
-        <div className="h-12">Manage Categories</div>
+        <div className="h-12">Quản lý danh mục</div>
         <CategoryForm
           value={name}
           setValue={setName}
@@ -127,7 +127,7 @@ const CategoryList = () => {
             value={updatingName}
             setValue={(value) => setUpdatingName(value)}
             handleSubmit={handleUpdateCategory}
-            buttonText="Update"
+            buttonText="Cập nhật"
             handleDelete={handleDeleteCategory}
           />
         </Modal>
