@@ -38,17 +38,19 @@ const ProductList = () => {
       productData.append("brand", brand);
       productData.append("countInStock", stock);
 
-      const { data } = await createProduct(productData);
-
-      if (data.error) {
-        toast.error("Product create failed. Try Again.");
-      } else {
-        toast.success(`${data.name} is created`);
-        navigate("/");
+      // Kiểm tra lỗi
+      console.log("category state >>>", category);
+      for (const [key, value] of productData.entries()) {
+        console.log(key, value);
       }
-    } catch (error) {
-      console.error(error);
-      toast.error("Product create failed. Try Again.");
+
+      const product = await createProduct(productData).unwrap();
+
+      toast.success(`${product.name} is created`);
+      navigate("/");
+    } catch (err) {
+      console.log("Create product error >>>", err);
+      toast.error(err?.data?.error || "Product create failed. Try Again.");
     }
   };
 
@@ -163,11 +165,23 @@ const ProductList = () => {
 
               <div>
                 <label htmlFor="">Danh mục</label> <br />
-                <select
+                {/* <select
                   placeholder="Choose Category"
                   className="p-4 mb-3 w-[20rem] border rounded-lg bg-[#101011] text-white"
                   onChange={(e) => setCategory(e.target.value)}
                 >
+                  {categories?.map((c) => (
+                    <option key={c._id} value={c._id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select> */}
+                <select
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                  className="p-4 mb-3 w-[20rem] border rounded-lg bg-[#101011] text-white"
+                >
+                  <option value="">-- Chọn danh mục --</option>
                   {categories?.map((c) => (
                     <option key={c._id} value={c._id}>
                       {c.name}
