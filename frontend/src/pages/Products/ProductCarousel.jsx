@@ -58,38 +58,39 @@ const ProductCarousel = () => {
                 <div className="flex justify-between w-[20rem]">
                   <div className="one">
                     <h2>{name}</h2>
-                    <p>$ {price}</p> <br /> <br />
+                    <p>{price} VND</p> <br /> <br />
                     <p className="w-[20rem]">
                       {description.substring(0, 170)}...
                     </p>
                   </div>
                   <div className="flex justify-between w-[20rem]">
                     <div className="one">
-                      <h1 className="flex items-center mb-6 w-[10rem]">
-                        <FaStore className="mr-2 text-white" /> Brand: {brand}
+                      <h1 className="flex items-center mb-6 w-[12rem]">
+                        <FaStore className="mr-2 text-white" /> Thương hiệu:{" "}
+                        {brand}
                       </h1>
-                      <h1 className="flex items-center mb-6 w-[15rem]">
-                        <FaClock className="mr-2 text-white" /> Added:{" "}
+                      {/* <h1 className="flex items-center mb-6 w-[15rem]">
+                        <FaClock className="mr-2 text-white" /> Ngày nhập:{" "}
                         {moment(createdAt).fromNow()}
-                      </h1>
+                      </h1> */}
                       <h1 className="flex items-center mb-6 w-[8rem]">
-                        <FaStar className="mr-2 text-white" /> Reviews:{" "}
+                        <FaStar className="mr-2 text-white" /> Nhận xét:{" "}
                         {numReviews}
                       </h1>
                     </div>
                     <div className="two">
-                      <h1 className="flex items-center mb-6 w-[6rem]">
-                        <FaStar className="mr-2 text-white " /> Rating:{" "}
+                      <h1 className="flex items-center mb-6 w-[10rem]">
+                        <FaStar className="mr-2 text-white " /> Đánh giá:{" "}
                         {Math.round(rating)}
                       </h1>
                       <h1 className="flex items-center mb-6 w-[10rem]">
                         <FaShoppingCart className="mr-2 text-white " />
-                        Quantity: {quantity}
+                        Số lượng: {quantity}
                       </h1>
-                      <h1 className="flex items-center mb-6 w-[10rem]">
-                        <FaBox className="mr-2 text-white " /> In Stock:{" "}
+                      {/* <h1 className="flex items-center mb-6 w-[10rem]">
+                        <FaBox className="mr-2 text-white " /> Tồn kho:{" "}
                         {countInStock}
-                      </h1>
+                      </h1> */}
                     </div>
                   </div>
                 </div>
